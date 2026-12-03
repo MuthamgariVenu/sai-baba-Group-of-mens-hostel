@@ -577,7 +577,7 @@ export default function OnlineMemoryGame({ onBack }: { onBack: () => void }) {
           <motion.button key={card.idx}
             whileTap={myTurn && !card.flipped && !card.matched && !locked ? { scale: 0.88 } : {}}
             onClick={() => { if (myTurn && !locked && !card.flipped && !card.matched) flipCard(card.idx); }}
-            className={`aspect-square rounded-xl flex items-center justify-center transition-all duration-200 border-2 text-xl
+            className={`aspect-square rounded-xl flex items-center justify-center transition-all duration-200 border-2 text-2xl
               ${card.matched ? "bg-green-50 border-green-200"
                 : card.flipped
                   ? (currentPlayer === 0 ? "bg-indigo-50 border-indigo-300" : "bg-violet-50 border-violet-300")
@@ -586,7 +586,7 @@ export default function OnlineMemoryGame({ onBack }: { onBack: () => void }) {
                     : "bg-gradient-to-br from-gray-300 to-gray-400 border-gray-300"}`}>
             {card.flipped || card.matched
               ? card.symbol
-              : <span className="text-white/80 font-black text-sm">?</span>}
+              : <span className="text-white/80 font-black text-base">?</span>}
           </motion.button>
         ))}
       </div>

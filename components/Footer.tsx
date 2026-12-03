@@ -332,11 +332,11 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
         {cards.map(card => (
           <motion.button key={card.id} whileTap={!card.flipped&&!card.matched?{scale:0.88}:{}}
             onClick={() => flip(card.id)}
-            className={`aspect-square rounded-xl flex items-center justify-center transition-all duration-200 border-2 text-xl
+            className={`aspect-square rounded-xl flex items-center justify-center transition-all duration-200 border-2 text-2xl
               ${card.matched ? "bg-green-50 border-green-200"
                 : card.flipped ? (currentPlayer===0?"bg-indigo-50 border-indigo-300":"bg-violet-50 border-violet-300")
                 : "bg-gradient-to-br from-indigo-500 to-violet-600 border-indigo-400 cursor-pointer"}`}>
-            {card.flipped||card.matched ? card.symbol : <span className="text-white/80 font-black text-sm">?</span>}
+            {card.flipped||card.matched ? card.symbol : <span className="text-white/80 font-black text-base">?</span>}
           </motion.button>
         ))}
       </div>
@@ -532,18 +532,17 @@ export default function Footer() {
           <motion.div className="fixed inset-0 z-50 bg-black/50 flex items-end justify-center"
             onClick={() => setOpen(false)} initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }}>
             <motion.div onClick={e => e.stopPropagation()}
-              className="bg-white w-full max-w-lg rounded-t-3xl shadow-2xl max-h-[92vh] overflow-y-auto"
+              className="bg-white w-full max-w-lg rounded-t-3xl shadow-2xl h-[90vh] flex flex-col overflow-hidden"
               initial={{ y:"100%" }} animate={{ y:0 }} exit={{ y:"100%" }}
               transition={{ type:"spring", damping:25, stiffness:300 }}>
-              <div className="flex justify-center pt-3 pb-2 sticky top-0 bg-white z-10 border-b border-gray-50">
+              <div className="flex justify-center items-center pt-3 pb-2 shrink-0 bg-white z-10 border-b border-gray-50 relative">
                 <div className="w-10 h-1 bg-gray-200 rounded-full" />
-              </div>
-              {view!=="bugs" && view!=="memory" && (
-                <button onClick={() => setOpen(false)} className="absolute top-3.5 right-4 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center z-20">
+                <button onClick={() => setOpen(false)} className="absolute right-4 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
                   <X className="w-4 h-4 text-gray-500" />
                 </button>
-              )}
+              </div>
 
+              <div className="flex-1 overflow-y-auto">
               <AnimatePresence mode="wait">
                 {view === "profile" && (
                   <motion.div key="profile" initial={{ opacity:0, x:20 }} animate={{ opacity:1, x:0 }} exit={{ opacity:0, x:-20 }} className="px-4 pb-8">
@@ -607,6 +606,7 @@ export default function Footer() {
                   </motion.div>
                 )}
               </AnimatePresence>
+              </div>
             </motion.div>
           </motion.div>
         )}
