@@ -241,7 +241,8 @@ function ChessBoard({
                     : <div className="w-3 h-3 rounded-full bg-black/25 absolute z-10"/>
                 )}
                 {piece && (
-                  <span className="select-none text-xl leading-none z-20" style={{
+                  <span className="select-none leading-none z-20" style={{
+                    fontSize: 'calc((100vw - 20px) / 11)',
                     color: piece.c === "w" ? "#fff" : "#1a1a1a",
                     textShadow: piece.c === "w"
                       ? "0 0 2px #000, 0 0 2px #000, 0 1px 3px #000"
