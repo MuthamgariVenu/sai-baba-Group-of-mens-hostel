@@ -251,7 +251,7 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
               ${card.matched ? "bg-green-50 border-green-200"
                 : card.flipped ? (currentPlayer===0?"bg-indigo-50 border-indigo-300":"bg-violet-50 border-violet-300")
                 : "bg-gradient-to-br from-indigo-500 to-violet-600 border-indigo-400 cursor-pointer"}`}
-            style={{ fontSize: `calc((85vw - 24px) / ${level.cols} * 0.62)` }}>
+            style={{ fontSize: `calc((min(85vw, 450px) - 24px) / ${level.cols} * 0.62)` }}>
             {card.flipped||card.matched ? card.symbol : <span className="text-white/80 font-black" style={{fontSize:'1rem'}}>?</span>}
           </motion.button>
         ))}
