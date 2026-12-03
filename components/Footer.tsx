@@ -2,8 +2,9 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Zap, RotateCcw, ChevronRight } from "lucide-react";
+import { X, RotateCcw, ChevronRight } from "lucide-react";
 import OnlineMemoryGame from "./OnlineMemoryGame";
+import { ChessGameLocal, ChessGameOnline } from "./ChessGame";
 
 // ─── CONSTANTS ───────────────────────────────────────────────────────────────
 const LEVELS = [
@@ -21,93 +22,7 @@ const LEVEL_COLORS = [
   { bg: "bg-red-50",    border: "border-red-200",    text: "text-red-700",    badge: "bg-red-500" },
   { bg: "bg-purple-50", border: "border-purple-200", text: "text-purple-700", badge: "bg-purple-500" },
 ];
-const BUG_EMOJIS = ["🐛","🦟","🐜","🦗","🐝"];
-const GAME_DURATION = 15;
-
 function shuffle<T>(arr: T[]): T[] { return [...arr].sort(() => Math.random() - 0.5); }
-
-// ─── BUG CATCHER ─────────────────────────────────────────────────────────────
-type Bug = { id: number; x: number; y: number; emoji: string };
-
-function BugCatcherGame({ onBack }: { onBack: () => void }) {
-  const [phase, setPhase] = useState<"idle"|"playing"|"done">("idle");
-  const [score, setScore] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(GAME_DURATION);
-  const [bugs, setBugs] = useState<Bug[]>([]);
-  const bugId = useRef(0);
-  const timerRef = useRef<ReturnType<typeof setInterval>|null>(null);
-  const spawnRef = useRef<ReturnType<typeof setInterval>|null>(null);
-
-  const stopGame = useCallback(() => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    if (spawnRef.current) clearInterval(spawnRef.current);
-    setBugs([]); setPhase("done");
-  }, []);
-
-  const startGame = () => {
-    setScore(0); setTimeLeft(GAME_DURATION); setBugs([]); setPhase("playing");
-    timerRef.current = setInterval(() => setTimeLeft(t => { if (t <= 1) { stopGame(); return 0; } return t - 1; }), 1000);
-    spawnRef.current = setInterval(() => {
-      const bug: Bug = { id: bugId.current++, x: Math.random()*75+5, y: Math.random()*65+10, emoji: BUG_EMOJIS[Math.floor(Math.random()*BUG_EMOJIS.length)] };
-      setBugs(p => [...p, bug]);
-      setTimeout(() => setBugs(p => p.filter(b => b.id !== bug.id)), 1400);
-    }, 700);
-  };
-
-  useEffect(() => () => { if (timerRef.current) clearInterval(timerRef.current); if (spawnRef.current) clearInterval(spawnRef.current); }, []);
-
-  return (
-    <div className="px-4 pb-6">
-      <div className="flex items-center gap-3 mb-4">
-        <button onClick={onBack} className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center"><RotateCcw className="w-3.5 h-3.5 text-gray-500" /></button>
-        <h3 className="text-gray-900 font-bold text-base">🐛 Bug Catcher</h3>
-      </div>
-      {phase === "idle" && (
-        <div className="text-center py-6">
-          <div className="text-5xl mb-3">🐛</div>
-          <p className="text-gray-900 font-bold mb-1">Tap bugs before they escape!</p>
-          <p className="text-gray-400 text-xs mb-6">{GAME_DURATION} seconds · Each tap = 10 pts</p>
-          <motion.button whileTap={{ scale: 0.95 }} onClick={startGame} className="px-8 py-3.5 bg-indigo-600 text-white font-black text-sm rounded-2xl shadow-lg shadow-indigo-200">🚀 Start</motion.button>
-        </div>
-      )}
-      {phase === "playing" && (
-        <>
-          <div className="flex items-center justify-between mb-3 px-1">
-            <div className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-indigo-500" /><span className="text-indigo-600 font-black text-lg">{score}</span></div>
-            <div className="flex items-center gap-2">
-              <div className="w-28 h-2 bg-gray-100 rounded-full overflow-hidden"><div className="h-full bg-indigo-500 rounded-full transition-all" style={{ width: `${(timeLeft/GAME_DURATION)*100}%` }} /></div>
-              <span className={`font-black text-sm ${timeLeft<=5?"text-red-500":"text-gray-600"}`}>{timeLeft}s</span>
-            </div>
-          </div>
-          <div className="relative bg-indigo-50 border-2 border-indigo-100 rounded-2xl overflow-hidden select-none" style={{ height: 260 }}>
-            <p className="absolute inset-0 flex items-center justify-center text-indigo-100 font-black text-5xl pointer-events-none">🎯</p>
-            <AnimatePresence>
-              {bugs.map(bug => (
-                <motion.button key={bug.id} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                  onClick={() => { setBugs(p => p.filter(b => b.id !== bug.id)); setScore(s => s+10); }}
-                  className="absolute text-3xl leading-none" style={{ left:`${bug.x}%`, top:`${bug.y}%`, transform:"translate(-50%,-50%)" }}>
-                  {bug.emoji}
-                </motion.button>
-              ))}
-            </AnimatePresence>
-          </div>
-        </>
-      )}
-      {phase === "done" && (
-        <div className="text-center py-4">
-          <div className="text-6xl mb-3">{score>=100?"🏆":score>=60?"🥈":"🎮"}</div>
-          <p className="text-gray-400 text-xs uppercase tracking-widest mb-1">Score</p>
-          <p className="text-indigo-600 font-black text-5xl mb-1">{score}</p>
-          <p className="text-gray-400 text-xs mb-6">{score>=100?"Incredible! 🔥":score>=60?"Great reflexes! 👍":"Try again? 😄"}</p>
-          <div className="flex gap-3 max-w-xs mx-auto">
-            <button onClick={startGame} className="flex-1 py-3 rounded-2xl bg-indigo-600 text-white font-bold text-sm">🔄 Again</button>
-            <a href={`https://wa.me/9963643062?text=${encodeURIComponent(`I scored ${score} pts in Venu's Bug Catcher! 🐛`)}`} target="_blank" rel="noopener noreferrer" className="flex-1 py-3 rounded-2xl bg-green-500 text-white font-bold text-sm text-center">💬 Share</a>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
 // ─── MEMORY MATCH (5 levels, 2 players) ──────────────────────────────────────
 type Card = { id: number; symbol: string; flipped: boolean; matched: boolean };
@@ -446,21 +361,27 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
 }
 
 // ─── GAME MENU ────────────────────────────────────────────────────────────────
-function GameMenu({ onPick }: { onPick: (g:"bugs"|"memory"|"memoryOnline") => void }) {
+function GameMenu({ onPick }: { onPick: (g:"chess"|"chessOnline"|"memory"|"memoryOnline") => void }) {
   return (
     <div className="px-4 pb-8">
       <p className="text-center text-xs text-gray-400 uppercase tracking-widest mb-5">Choose a Game</p>
       <div className="space-y-3">
-        <motion.button whileTap={{ scale:0.97 }} onClick={() => onPick("bugs")}
-          className="w-full flex items-center gap-4 bg-indigo-50 border border-indigo-100 rounded-2xl p-4 text-left">
-          <span className="text-4xl">🐛</span>
-          <div><p className="text-gray-900 font-bold text-sm">Bug Catcher</p><p className="text-gray-400 text-xs mt-0.5">Tap bugs fast · 15 sec · 1 player</p></div>
-          <span className="ml-auto text-indigo-400 text-xl">›</span>
+        <motion.button whileTap={{ scale:0.97 }} onClick={() => onPick("chess")}
+          className="w-full flex items-center gap-4 bg-amber-50 border border-amber-100 rounded-2xl p-4 text-left">
+          <span className="text-4xl">♟</span>
+          <div><p className="text-gray-900 font-bold text-sm">Chess · Local</p><p className="text-gray-400 text-xs mt-0.5">Same device · 2 players · classic</p></div>
+          <span className="ml-auto text-amber-500 text-xl">›</span>
+        </motion.button>
+        <motion.button whileTap={{ scale:0.97 }} onClick={() => onPick("chessOnline")}
+          className="w-full flex items-center gap-4 bg-amber-50 border border-amber-200 rounded-2xl p-4 text-left">
+          <span className="text-4xl">🌐</span>
+          <div><p className="text-gray-900 font-bold text-sm">Chess · Online</p><p className="text-gray-400 text-xs mt-0.5">Different phones · real-time · 2 players</p></div>
+          <span className="ml-auto text-amber-500 text-xl">›</span>
         </motion.button>
         <motion.button whileTap={{ scale:0.97 }} onClick={() => onPick("memory")}
           className="w-full flex items-center gap-4 bg-violet-50 border border-violet-100 rounded-2xl p-4 text-left">
           <span className="text-4xl">🃏</span>
-          <div><p className="text-gray-900 font-bold text-sm">Memory Match · Local</p><p className="text-gray-400 text-xs mt-0.5">5 levels · same device · 2 players</p></div>
+          <div><p className="text-gray-900 font-bold text-sm">Memory Match · Local</p><p className="text-gray-400 text-xs mt-0.5">Same device · 5 levels · 2 players</p></div>
           <span className="ml-auto text-violet-400 text-xl">›</span>
         </motion.button>
         <motion.button whileTap={{ scale:0.97 }} onClick={() => onPick("memoryOnline")}
@@ -475,7 +396,7 @@ function GameMenu({ onPick }: { onPick: (g:"bugs"|"memory"|"memoryOnline") => vo
 }
 
 // ─── FOOTER ───────────────────────────────────────────────────────────────────
-type View = "profile"|"gameMenu"|"bugs"|"memory"|"memoryOnline";
+type View = "profile"|"gameMenu"|"chess"|"chessOnline"|"memory"|"memoryOnline";
 
 export default function Footer() {
   const [open, setOpen] = useState(false);
@@ -588,9 +509,15 @@ export default function Footer() {
                   </motion.div>
                 )}
 
-                {view === "bugs" && (
-                  <motion.div key="bugs" initial={{ opacity:0, x:20 }} animate={{ opacity:1, x:0 }} exit={{ opacity:0, x:-20 }}>
-                    <BugCatcherGame onBack={() => setView("gameMenu")} />
+                {view === "chess" && (
+                  <motion.div key="chess" initial={{ opacity:0, x:20 }} animate={{ opacity:1, x:0 }} exit={{ opacity:0, x:-20 }}>
+                    <ChessGameLocal onBack={() => setView("gameMenu")} />
+                  </motion.div>
+                )}
+
+                {view === "chessOnline" && (
+                  <motion.div key="chessOnline" initial={{ opacity:0, x:20 }} animate={{ opacity:1, x:0 }} exit={{ opacity:0, x:-20 }}>
+                    <ChessGameOnline onBack={() => setView("gameMenu")} />
                   </motion.div>
                 )}
 
