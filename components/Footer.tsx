@@ -248,20 +248,20 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
         ))}
       </div>
 
-      {/* Feedback — fixed height so board never shifts */}
-      <div className="h-5 flex items-center justify-center mb-1">
+      {/* Card grid — feedback overlays on top, board never moves */}
+      <div className="relative">
         <AnimatePresence>
           {feedback && (
-            <motion.p initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }}
-              className={`text-center text-xs font-bold ${feedback==="match"?"text-green-600":"text-red-400"}`}>
-              {feedback==="match" ? `✅ Match! ${names[currentPlayer]} plays again!` : `❌ No match — ${names[currentPlayer===0?1:0]}'s turn`}
-            </motion.p>
+            <motion.div
+              initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }}
+              className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none">
+              <span className={`px-4 py-2 rounded-full text-xs font-black shadow-lg ${feedback==="match"?"bg-green-500 text-white":"bg-red-500 text-white"}`}>
+                {feedback==="match" ? `✅ Match! ${names[currentPlayer]} plays again!` : `❌ No match — ${names[currentPlayer===0?1:0]}'s turn`}
+              </span>
+            </motion.div>
           )}
         </AnimatePresence>
-      </div>
-
-      {/* Card grid */}
-      <div className={`grid gap-1.5`} style={{ gridTemplateColumns: `repeat(${level.cols}, 1fr)` }}>
+        <div className={`grid gap-1.5`} style={{ gridTemplateColumns: `repeat(${level.cols}, 1fr)` }}>
         {cards.map(card => (
           <motion.button key={card.id} whileTap={!card.flipped&&!card.matched?{scale:0.88}:{}}
             onClick={() => flip(card.id)}
@@ -273,7 +273,8 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
             {card.flipped||card.matched ? card.symbol : <span className="text-white/80 font-black" style={{fontSize:'1rem'}}>?</span>}
           </motion.button>
         ))}
-      </div>
+        </div>
+      </div>{/* end relative */}
     </div>
   );
 

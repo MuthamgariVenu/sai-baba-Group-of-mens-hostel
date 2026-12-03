@@ -557,24 +557,26 @@ export default function OnlineMemoryGame({ onBack }: { onBack: () => void }) {
         ))}
       </div>
 
-      <div className="h-5 flex items-center justify-center mb-1">
+      {!myTurn && !feedback && (
+        <p className="text-center text-xs text-gray-400 h-5 flex items-center justify-center">Waiting for {names[currentPlayer]} to flip...</p>
+      )}
+      {(myTurn || feedback) && <div className="h-5" />}
+
+      <div className="relative">
         <AnimatePresence>
           {feedback && (
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className={`text-center text-xs font-bold ${feedback === "match" ? "text-green-600" : "text-red-400"}`}>
-              {feedback === "match"
-                ? `✅ Match! ${names[currentPlayer]} plays again!`
-                : `❌ No match — ${names[currentPlayer === 0 ? 1 : 0]}'s turn`}
-            </motion.p>
+            <motion.div
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none">
+              <span className={`px-4 py-2 rounded-full text-xs font-black shadow-lg ${feedback === "match" ? "bg-green-500 text-white" : "bg-red-500 text-white"}`}>
+                {feedback === "match"
+                  ? `✅ Match! ${names[currentPlayer]} plays again!`
+                  : `❌ No match — ${names[currentPlayer === 0 ? 1 : 0]}'s turn`}
+              </span>
+            </motion.div>
           )}
         </AnimatePresence>
-      </div>
-
-      {!myTurn && !feedback && (
-        <p className="text-center text-xs text-gray-400 mb-2">Waiting for {names[currentPlayer]} to flip...</p>
-      )}
-
-      <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${level.cols}, 1fr)` }}>
+        <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${level.cols}, 1fr)` }}>
         {cards.map(card => (
           <motion.button key={card.idx}
             whileTap={myTurn && !card.flipped && !card.matched && !locked ? { scale: 0.88 } : {}}
@@ -592,7 +594,8 @@ export default function OnlineMemoryGame({ onBack }: { onBack: () => void }) {
               : <span className="text-white/80 font-black" style={{fontSize:'1rem'}}>?</span>}
           </motion.button>
         ))}
-      </div>
+        </div>
+      </div>{/* end relative */}
     </div>
   );
 
