@@ -11,6 +11,8 @@ type Branch = {
   icon: string;
   bg: string;
   href: string;
+  startingPrice?: string;
+  coverImage?: string;
 };
 
 // Reads from MongoDB; falls back to hostelData.json if connection fails
@@ -45,7 +47,13 @@ export async function getFullHostelData() {
 
 export async function getBranches(): Promise<Branch[]> {
   const data = await getFullHostelData();
-  return data.branches;
+  return data.branches.map((branch) => {
+    const detail = data.branchDetails[branch.id];
+    const prices: { type: string; price: string }[] = detail?.rooms?.prices ?? [];
+    const startingPrice = prices.length > 0 ? prices[0].price : undefined;
+    const coverImage: string | undefined = detail?.hero?.image ?? undefined;
+    return { ...branch, startingPrice, coverImage };
+  });
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

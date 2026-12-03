@@ -541,6 +541,24 @@ export default function BranchEditor({ id }: { id: string }) {
               </div>
             </div>
 
+            <div className="grid grid-cols-3 gap-3">
+              <Field label="Breakfast Time">
+                <input className={inputCls} value={(data.food as any).breakfastTime ?? ""}
+                  onChange={(e) => setData({ ...data, food: { ...data.food, breakfastTime: e.target.value } })}
+                  placeholder="8 – 9 AM" />
+              </Field>
+              <Field label="Lunch Time">
+                <input className={inputCls} value={(data.food as any).lunchTime ?? ""}
+                  onChange={(e) => setData({ ...data, food: { ...data.food, lunchTime: e.target.value } })}
+                  placeholder="12 – 1 PM" />
+              </Field>
+              <Field label="Dinner Time">
+                <input className={inputCls} value={(data.food as any).dinnerTime ?? ""}
+                  onChange={(e) => setData({ ...data, food: { ...data.food, dinnerTime: e.target.value } })}
+                  placeholder="8 – 9 PM" />
+              </Field>
+            </div>
+
             <Field label="Snacks (optional)">
               <input className={inputCls} value={data.food.snacks ?? ""}
                 onChange={(e) => setData({ ...data, food: { ...data.food, snacks: e.target.value } })}

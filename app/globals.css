@@ -12,17 +12,26 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* Dark mode disabled — keep light always for consistent mobile rendering */
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: #ffffff;
+  color: #171717;
   font-family: Arial, Helvetica, sans-serif;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Force light color scheme on all inputs — fixes iPhone dark mode text issue */
+input, textarea, select {
+  color: #111827;
+  background-color: #ffffff;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
 }
 
  
