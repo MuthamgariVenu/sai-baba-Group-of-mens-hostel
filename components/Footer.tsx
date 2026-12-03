@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Zap, RotateCcw, ChevronRight } from "lucide-react";
+import OnlineMemoryGame from "./OnlineMemoryGame";
 
 // ─── CONSTANTS ───────────────────────────────────────────────────────────────
 const LEVELS = [
@@ -445,7 +446,7 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
 }
 
 // ─── GAME MENU ────────────────────────────────────────────────────────────────
-function GameMenu({ onPick }: { onPick: (g:"bugs"|"memory") => void }) {
+function GameMenu({ onPick }: { onPick: (g:"bugs"|"memory"|"memoryOnline") => void }) {
   return (
     <div className="px-4 pb-8">
       <p className="text-center text-xs text-gray-400 uppercase tracking-widest mb-5">Choose a Game</p>
@@ -459,8 +460,14 @@ function GameMenu({ onPick }: { onPick: (g:"bugs"|"memory") => void }) {
         <motion.button whileTap={{ scale:0.97 }} onClick={() => onPick("memory")}
           className="w-full flex items-center gap-4 bg-violet-50 border border-violet-100 rounded-2xl p-4 text-left">
           <span className="text-4xl">🃏</span>
-          <div><p className="text-gray-900 font-bold text-sm">Memory Match</p><p className="text-gray-400 text-xs mt-0.5">5 levels · 2 players · flip & match</p></div>
+          <div><p className="text-gray-900 font-bold text-sm">Memory Match · Local</p><p className="text-gray-400 text-xs mt-0.5">5 levels · same device · 2 players</p></div>
           <span className="ml-auto text-violet-400 text-xl">›</span>
+        </motion.button>
+        <motion.button whileTap={{ scale:0.97 }} onClick={() => onPick("memoryOnline")}
+          className="w-full flex items-center gap-4 bg-green-50 border border-green-100 rounded-2xl p-4 text-left">
+          <span className="text-4xl">🌐</span>
+          <div><p className="text-gray-900 font-bold text-sm">Memory Match · Online</p><p className="text-gray-400 text-xs mt-0.5">Different phones · real-time · 2 players</p></div>
+          <span className="ml-auto text-green-400 text-xl">›</span>
         </motion.button>
       </div>
     </div>
@@ -468,7 +475,7 @@ function GameMenu({ onPick }: { onPick: (g:"bugs"|"memory") => void }) {
 }
 
 // ─── FOOTER ───────────────────────────────────────────────────────────────────
-type View = "profile"|"gameMenu"|"bugs"|"memory";
+type View = "profile"|"gameMenu"|"bugs"|"memory"|"memoryOnline";
 
 export default function Footer() {
   const [open, setOpen] = useState(false);
@@ -591,6 +598,12 @@ export default function Footer() {
                 {view === "memory" && (
                   <motion.div key="memory" initial={{ opacity:0, x:20 }} animate={{ opacity:1, x:0 }} exit={{ opacity:0, x:-20 }}>
                     <MemoryGame onBack={() => setView("gameMenu")} />
+                  </motion.div>
+                )}
+
+                {view === "memoryOnline" && (
+                  <motion.div key="memoryOnline" initial={{ opacity:0, x:20 }} animate={{ opacity:1, x:0 }} exit={{ opacity:0, x:-20 }}>
+                    <OnlineMemoryGame onBack={() => setView("gameMenu")} />
                   </motion.div>
                 )}
               </AnimatePresence>
