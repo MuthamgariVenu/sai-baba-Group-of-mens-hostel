@@ -557,16 +557,18 @@ export default function OnlineMemoryGame({ onBack }: { onBack: () => void }) {
         ))}
       </div>
 
-      <AnimatePresence>
-        {feedback && (
-          <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            className={`text-center text-xs font-bold mb-2 ${feedback === "match" ? "text-green-600" : "text-red-400"}`}>
-            {feedback === "match"
-              ? `✅ Match! ${names[currentPlayer]} plays again!`
-              : `❌ No match — ${names[currentPlayer === 0 ? 1 : 0]}'s turn`}
-          </motion.p>
-        )}
-      </AnimatePresence>
+      <div className="h-5 flex items-center justify-center mb-1">
+        <AnimatePresence>
+          {feedback && (
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              className={`text-center text-xs font-bold ${feedback === "match" ? "text-green-600" : "text-red-400"}`}>
+              {feedback === "match"
+                ? `✅ Match! ${names[currentPlayer]} plays again!`
+                : `❌ No match — ${names[currentPlayer === 0 ? 1 : 0]}'s turn`}
+            </motion.p>
+          )}
+        </AnimatePresence>
+      </div>
 
       {!myTurn && !feedback && (
         <p className="text-center text-xs text-gray-400 mb-2">Waiting for {names[currentPlayer]} to flip...</p>
