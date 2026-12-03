@@ -195,6 +195,13 @@ function ChessBoard({
   const isMyTurn = myColor === null || gs.turn === myColor;
   const isOver = gs.status === "checkmate" || gs.status === "stalemate";
 
+  // Flip board so Black sees their pieces at the bottom
+  const flip = myColor === "b";
+  const displayRows = flip ? [0,1,2,3,4,5,6,7] : [7,6,5,4,3,2,1,0];
+  const displayCols = flip ? [7,6,5,4,3,2,1,0] : [0,1,2,3,4,5,6,7];
+  const rankLabels = flip ? [1,2,3,4,5,6,7,8] : [8,7,6,5,4,3,2,1];
+  const fileLabels = flip ? ["h","g","f","e","d","c","b","a"] : ["a","b","c","d","e","f","g","h"];
+
   const handleClick = (pos: Pos) => {
     if (isOver || !isMyTurn) return;
     const piece = gs.board[pos[0]][pos[1]];
@@ -215,7 +222,7 @@ function ChessBoard({
       <div className="flex">
         {/* Rank labels */}
         <div className="flex flex-col shrink-0" style={{ width: 14 }}>
-          {[8,7,6,5,4,3,2,1].map(n => (
+          {rankLabels.map(n => (
             <div key={n} className="flex-1 flex items-center justify-center">
               <span className="text-[8px] text-gray-400 font-mono">{n}</span>
             </div>
@@ -223,7 +230,7 @@ function ChessBoard({
         </div>
         {/* Board */}
         <div className="flex-1 grid grid-cols-8 border border-gray-300 rounded-lg overflow-hidden shadow-md aspect-square">
-          {Array.from({length:8},(_,r) => Array.from({length:8},(_,c) => {
+          {displayRows.flatMap(r => displayCols.map(c => {
             const isLight = (r+c)%2 === 0;
             const piece = gs.board[r][c];
             const isSel = sel&&sel[0]===r&&sel[1]===c;
@@ -242,7 +249,7 @@ function ChessBoard({
                 )}
                 {piece && (
                   <span className="select-none leading-none z-20" style={{
-                    fontSize: 'calc((100vw - 20px) / 11)',
+                    fontSize: 'calc((100vw - 22px) / 10)',
                     color: piece.c === "w" ? "#fff" : "#1a1a1a",
                     textShadow: piece.c === "w"
                       ? "0 0 2px #000, 0 0 2px #000, 0 1px 3px #000"
@@ -253,12 +260,12 @@ function ChessBoard({
                 )}
               </button>
             );
-          })).flat()}
+          }))}
         </div>
       </div>
       {/* File labels */}
       <div className="flex ml-[14px]">
-        {["a","b","c","d","e","f","g","h"].map(f => (
+        {fileLabels.map(f => (
           <div key={f} className="flex-1 text-center"><span className="text-[8px] text-gray-400 font-mono">{f}</span></div>
         ))}
       </div>
