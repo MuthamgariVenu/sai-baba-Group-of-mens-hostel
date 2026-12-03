@@ -23,9 +23,9 @@ export default function FoodMenuCard({ data }: Props) {
   const [open, setOpen] = useState(false);
 
   const meals = [
-    { label: "Breakfast", icon: "☀️", time: data.breakfastTime || "8 – 9 AM" },
-    { label: "Lunch",     icon: "🌤️", time: data.lunchTime     || "12 – 1 PM" },
-    { label: "Dinner",    icon: "🌙", time: data.dinnerTime    || "8 – 9 PM" },
+    { label: "Breakfast", icon: "☀️", time: data.breakfastTime || "7:30 – 10 AM" },
+    { label: "Lunch",     icon: "🌤️", time: data.lunchTime     || "12:30 – 2 PM" },
+    { label: "Dinner",    icon: "🌙", time: data.dinnerTime    || "7:10 – 10 PM" },
   ];
 
   return (

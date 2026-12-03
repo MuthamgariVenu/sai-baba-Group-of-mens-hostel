@@ -247,11 +247,12 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
         {cards.map(card => (
           <motion.button key={card.id} whileTap={!card.flipped&&!card.matched?{scale:0.88}:{}}
             onClick={() => flip(card.id)}
-            className={`aspect-square rounded-xl flex items-center justify-center transition-all duration-200 border-2 text-2xl
+            className={`aspect-square rounded-xl flex items-center justify-center transition-all duration-200 border-2
               ${card.matched ? "bg-green-50 border-green-200"
                 : card.flipped ? (currentPlayer===0?"bg-indigo-50 border-indigo-300":"bg-violet-50 border-violet-300")
-                : "bg-gradient-to-br from-indigo-500 to-violet-600 border-indigo-400 cursor-pointer"}`}>
-            {card.flipped||card.matched ? card.symbol : <span className="text-white/80 font-black text-base">?</span>}
+                : "bg-gradient-to-br from-indigo-500 to-violet-600 border-indigo-400 cursor-pointer"}`}
+            style={{ fontSize: `calc((85vw - 24px) / ${level.cols} * 0.62)` }}>
+            {card.flipped||card.matched ? card.symbol : <span className="text-white/80 font-black" style={{fontSize:'1rem'}}>?</span>}
           </motion.button>
         ))}
       </div>
@@ -406,9 +407,9 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="mt-8 bg-white border-t border-gray-100">
+      <footer className="mt-8 bg-gray-50 border-t border-gray-100">
         {/* PG Brand */}
-        <div className="px-5 py-8 text-center border-b border-gray-100">
+        <div className="px-5 py-8 text-center border-b border-gray-100 bg-white">
           <div className="flex items-center justify-center gap-2 mb-2">
             <img src="/logo/sb-pgs-logo.png" alt="Logo" className="w-8 h-8 rounded-lg object-contain border border-gray-100 p-0.5" />
             <span className="text-gray-900 font-black text-lg">Sai Baba Men&apos;s PG</span>
@@ -445,6 +446,8 @@ export default function Footer() {
             </div>
           </div>
         </div>
+        {/* iOS overscroll buffer — prevents white bounce area */}
+        <div className="h-16 bg-gray-50" />
       </footer>
 
       {/* Bottom Sheet */}
@@ -456,10 +459,12 @@ export default function Footer() {
               className="bg-white w-full max-w-lg rounded-t-3xl shadow-2xl h-[90vh] flex flex-col overflow-hidden"
               initial={{ y:"100%" }} animate={{ y:0 }} exit={{ y:"100%" }}
               transition={{ type:"spring", damping:25, stiffness:300 }}>
-              <div className="flex justify-center items-center pt-3 pb-2 shrink-0 bg-white z-10 border-b border-gray-50 relative">
-                <div className="w-10 h-1 bg-gray-200 rounded-full" />
-                <button onClick={() => setOpen(false)} className="absolute right-4 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
-                  <X className="w-4 h-4 text-gray-500" />
+              <div className="shrink-0 bg-white border-b border-gray-100 px-4 py-3 flex items-center justify-between">
+                <div className="w-10 h-1 bg-gray-200 rounded-full mx-auto absolute left-1/2 -translate-x-1/2 top-2" />
+                <div className="w-8" />{/* spacer */}
+                <div />{/* center */}
+                <button onClick={() => setOpen(false)} className="w-9 h-9 bg-gray-100 rounded-full flex items-center justify-center active:bg-gray-200">
+                  <X className="w-4 h-4 text-gray-600" />
                 </button>
               </div>
 
