@@ -28,12 +28,24 @@ function shuffle<T>(arr: T[]): T[] { return [...arr].sort(() => Math.random() - 
 type Card = { id: number; symbol: string; flipped: boolean; matched: boolean };
 type MemPhase = "names"|"levels"|"playing"|"levelDone"|"allDone";
 
+const MEM_KEY = "mem_progress";
+function loadProgress() {
+  try { const s = localStorage.getItem(MEM_KEY); return s ? JSON.parse(s) : null; } catch { return null; }
+}
+function saveProgress(names: string[], totalScores: number[], levelWinners: (0|1|"draw")[]) {
+  try { localStorage.setItem(MEM_KEY, JSON.stringify({ names, totalScores, levelWinners })); } catch {}
+}
+function clearProgress() {
+  try { localStorage.removeItem(MEM_KEY); } catch {}
+}
+
 function MemoryGame({ onBack }: { onBack: () => void }) {
-  const [phase, setPhase] = useState<MemPhase>("names");
-  const [names, setNames] = useState(["Player 1","Player 2"]);
-  const [totalScores, setTotalScores] = useState([0,0]);
-  const [levelWinners, setLevelWinners] = useState<(0|1|"draw")[]>([]);
-  const [currentLevelIdx, setCurrentLevelIdx] = useState(0);
+  const saved = loadProgress();
+  const [phase, setPhase] = useState<MemPhase>(saved ? "levels" : "names");
+  const [names, setNames] = useState<string[]>(saved?.names ?? ["Player 1","Player 2"]);
+  const [totalScores, setTotalScores] = useState<number[]>(saved?.totalScores ?? [0,0]);
+  const [levelWinners, setLevelWinners] = useState<(0|1|"draw")[]>(saved?.levelWinners ?? []);
+  const [currentLevelIdx, setCurrentLevelIdx] = useState(saved?.levelWinners?.length ?? 0);
 
   // per-level game state
   const [cards, setCards] = useState<Card[]>([]);
@@ -62,10 +74,13 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
     if (!cards.every(c => c.matched)) return;
     const ls = levelScoresRef.current;
     const w: 0|1|"draw" = ls[0]>ls[1] ? 0 : ls[1]>ls[0] ? 1 : "draw";
-    setLevelWinners(prev => [...prev, w]);
-    setTotalScores(prev => [prev[0]+ls[0], prev[1]+ls[1]]);
+    const newWinners = [...levelWinners, w];
+    const newTotals = [totalScores[0]+ls[0], totalScores[1]+ls[1]];
+    setLevelWinners(newWinners);
+    setTotalScores(newTotals);
+    saveProgress(names, newTotals, newWinners);
     setTimeout(() => setPhase("levelDone"), 500);
-  }, [cards, phase]);
+  }, [cards, phase, levelWinners, totalScores, names]);
 
   const flip = (id: number) => {
     if (locked || selected.length >= 2) return;
@@ -99,6 +114,7 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
   };
 
   const resetAll = () => {
+    clearProgress();
     setPhase("names"); setNames(["Player 1","Player 2"]);
     setTotalScores([0,0]); setLevelWinners([]); setCurrentLevelIdx(0);
     setCards([]); setSelected([]); setLocked(false); setCurrentPlayer(0);
