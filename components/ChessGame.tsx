@@ -197,7 +197,7 @@ function ChessBoard({
 
   // Flip board so Black sees their pieces at the bottom
   const flip = myColor === "b";
-  const displayRows = flip ? [0,1,2,3,4,5,6,7] : [7,6,5,4,3,2,1,0];
+  const displayRows = flip ? [7,6,5,4,3,2,1,0] : [0,1,2,3,4,5,6,7];
   const displayCols = flip ? [7,6,5,4,3,2,1,0] : [0,1,2,3,4,5,6,7];
   const rankLabels = flip ? [1,2,3,4,5,6,7,8] : [8,7,6,5,4,3,2,1];
   const fileLabels = flip ? ["h","g","f","e","d","c","b","a"] : ["a","b","c","d","e","f","g","h"];
