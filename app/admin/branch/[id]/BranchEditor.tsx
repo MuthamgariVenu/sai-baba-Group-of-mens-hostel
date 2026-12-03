@@ -36,6 +36,9 @@ type BranchDetail = {
     nonVeg: string[];
     snacks?: string;
     note?: string;
+    breakfastTime?: string;
+    lunchTime?: string;
+    dinnerTime?: string;
   };
   rooms: {
     subtitle: string;
@@ -543,17 +546,17 @@ export default function BranchEditor({ id }: { id: string }) {
 
             <div className="grid grid-cols-3 gap-3">
               <Field label="Breakfast Time">
-                <input className={inputCls} value={(data.food as any).breakfastTime ?? ""}
+                <input className={inputCls} value={data.food.breakfastTime ?? ""}
                   onChange={(e) => setData({ ...data, food: { ...data.food, breakfastTime: e.target.value } })}
                   placeholder="8 – 9 AM" />
               </Field>
               <Field label="Lunch Time">
-                <input className={inputCls} value={(data.food as any).lunchTime ?? ""}
+                <input className={inputCls} value={data.food.lunchTime ?? ""}
                   onChange={(e) => setData({ ...data, food: { ...data.food, lunchTime: e.target.value } })}
                   placeholder="12 – 1 PM" />
               </Field>
               <Field label="Dinner Time">
-                <input className={inputCls} value={(data.food as any).dinnerTime ?? ""}
+                <input className={inputCls} value={data.food.dinnerTime ?? ""}
                   onChange={(e) => setData({ ...data, food: { ...data.food, dinnerTime: e.target.value } })}
                   placeholder="8 – 9 PM" />
               </Field>
