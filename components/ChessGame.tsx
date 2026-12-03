@@ -218,7 +218,9 @@ function ChessBoard({
   const isValid = (pos: Pos) => moves.some(([r, c]) => r === pos[0] && c === pos[1]);
 
   return (
-    <div className="px-1">
+    <div className="px-1 flex justify-center">
+      {/* Cap board size so it fits both width and height on all screens */}
+      <div style={{ width: '100%', maxWidth: 'calc(90vh - 180px)' }}>
       <div className="flex">
         {/* Rank labels */}
         <div className="flex flex-col shrink-0" style={{ width: 14 }}>
@@ -249,7 +251,7 @@ function ChessBoard({
                 )}
                 {piece && (
                   <span className="select-none leading-none z-20" style={{
-                    fontSize: 'calc((min(100vw, 512px) - 22px) / 9)',
+                    fontSize: 'calc((min(100vw, 512px, 90vh - 180px) - 22px) / 9)',
                     color: piece.c === "w" ? "#f8f0d8" : "#1a0a00",
                     filter: piece.c === "w"
                       ? "drop-shadow(0 0 1.5px #000) drop-shadow(0 1px 2px rgba(0,0,0,0.9))"
@@ -269,6 +271,7 @@ function ChessBoard({
           <div key={f} className="flex-1 text-center"><span className="text-[8px] text-gray-400 font-mono">{f}</span></div>
         ))}
       </div>
+      </div>{/* end maxWidth wrapper */}
     </div>
   );
 }
