@@ -1,6 +1,6 @@
 "use client";
 
-import { Phone, Home, MessageCircle } from "lucide-react";
+import { Phone, Home } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -54,16 +54,6 @@ export default function TopContactBar() {
             <span className="xs:hidden">Call 2</span>
           </a>
 
-          <a
-            href="https://wa.me/918978499854"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center w-7 h-7 rounded-full
-                       bg-green-500 text-white active:scale-95 transition"
-            aria-label="WhatsApp"
-          >
-            <MessageCircle className="w-3.5 h-3.5" />
-          </a>
         </div>
 
       </div>
