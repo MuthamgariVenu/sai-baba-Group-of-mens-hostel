@@ -584,7 +584,7 @@ export default function OnlineMemoryGame({ onBack }: { onBack: () => void }) {
                   : myTurn && !locked
                     ? "bg-gradient-to-br from-indigo-500 to-violet-600 border-indigo-400 cursor-pointer"
                     : "bg-gradient-to-br from-gray-300 to-gray-400 border-gray-300"}`}
-            style={{ fontSize: `calc((min(85vw, 450px) - 24px) / ${level.cols} * 0.62)` }}>
+            style={{ fontSize: `calc((85vw - 24px) / ${level.cols} * 0.62)` }}>
             {card.flipped || card.matched
               ? card.symbol
               : <span className="text-white/80 font-black" style={{fontSize:'1rem'}}>?</span>}
