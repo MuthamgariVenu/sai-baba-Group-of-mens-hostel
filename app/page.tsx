@@ -7,7 +7,6 @@ const amenities = [
   { icon: "🍽️", label: "Home Food" },
   { icon: "📶", label: "Hi-Speed WiFi" },
   { icon: "🔒", label: "24/7 Security" },
-  { icon: "🧺", label: "Laundry" },
   { icon: "🚿", label: "Hot Water" },
   { icon: "🧹", label: "Daily Cleaning" },
   { icon: "💡", label: "Power Backup" },

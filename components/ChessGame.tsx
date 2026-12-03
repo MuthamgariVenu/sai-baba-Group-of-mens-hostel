@@ -248,18 +248,15 @@ function ChessBoard({
                     : <div className="w-3 h-3 rounded-full bg-black/25 absolute z-10"/>
                 )}
                 {piece && (
-                  <div className={`w-[82%] h-[82%] rounded-full flex items-center justify-center z-20 shadow-md ${
-                    piece.c === "w"
-                      ? "bg-white border-2 border-gray-300"
-                      : "bg-gray-900 border-2 border-gray-700"
-                  }`}>
-                    <span className="select-none leading-none" style={{
-                      fontSize: 'calc((100vw - 22px) / 13)',
-                      color: piece.c === "w" ? "#1a1a1a" : "#ffffff",
-                    }}>
-                      {SYM[piece.c + piece.t]}
-                    </span>
-                  </div>
+                  <span className="select-none leading-none z-20" style={{
+                    fontSize: 'calc((100vw - 22px) / 9)',
+                    color: piece.c === "w" ? "#f8f0d8" : "#1a0a00",
+                    filter: piece.c === "w"
+                      ? "drop-shadow(0 0 1.5px #000) drop-shadow(0 1px 2px rgba(0,0,0,0.9))"
+                      : "drop-shadow(0 0 1px rgba(255,255,255,0.5)) drop-shadow(0 1px 1px rgba(0,0,0,0.6))",
+                  }}>
+                    {SYM[piece.c + piece.t]}
+                  </span>
                 )}
               </button>
             );
