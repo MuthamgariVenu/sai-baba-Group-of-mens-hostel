@@ -249,7 +249,7 @@ function ChessBoard({
                 )}
                 {piece && (
                   <span className="select-none leading-none z-20" style={{
-                    fontSize: 'calc((100vw - 22px) / 9)',
+                    fontSize: 'calc((min(100vw, 512px) - 22px) / 9)',
                     color: piece.c === "w" ? "#f8f0d8" : "#1a0a00",
                     filter: piece.c === "w"
                       ? "drop-shadow(0 0 1.5px #000) drop-shadow(0 1px 2px rgba(0,0,0,0.9))"

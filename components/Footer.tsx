@@ -251,7 +251,7 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
               ${card.matched ? "bg-green-50 border-green-200"
                 : card.flipped ? (currentPlayer===0?"bg-indigo-50 border-indigo-300":"bg-violet-50 border-violet-300")
                 : "bg-gradient-to-br from-indigo-500 to-violet-600 border-indigo-400 cursor-pointer"}`}
-            style={{ fontSize: `calc((85vw - 24px) / ${level.cols} * 0.62)` }}>
+            style={{ fontSize: `calc((min(100vw, 512px) - 32px) / ${level.cols} * 0.62)` }}>
             {card.flipped||card.matched ? card.symbol : <span className="text-white/80 font-black" style={{fontSize:'1rem'}}>?</span>}
           </motion.button>
         ))}
@@ -492,7 +492,7 @@ export default function Footer() {
           <motion.div className="fixed inset-0 z-50 bg-black/50 flex items-end justify-center"
             onClick={() => setOpen(false)} initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }}>
             <motion.div onClick={e => e.stopPropagation()}
-              className="bg-white w-full rounded-t-3xl shadow-2xl h-[90vh] flex flex-col overflow-hidden"
+              className="bg-white w-full max-w-lg rounded-t-3xl shadow-2xl h-[90vh] flex flex-col overflow-hidden"
               initial={{ y:"100%" }} animate={{ y:0 }} exit={{ y:"100%" }}
               transition={{ type:"spring", damping:25, stiffness:300 }}>
               <div className="shrink-0 bg-white border-b border-gray-100 px-4 py-3 flex items-center justify-between">
