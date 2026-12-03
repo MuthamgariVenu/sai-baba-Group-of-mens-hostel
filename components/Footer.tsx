@@ -363,33 +363,69 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
 
 // ─── GAME MENU ────────────────────────────────────────────────────────────────
 function GameMenu({ onPick }: { onPick: (g:"chess"|"chessOnline"|"memory"|"memoryOnline") => void }) {
+  const [sub, setSub] = useState<"chess"|"memory"|null>(null);
+
+  if (sub === "chess") return (
+    <div className="px-4 pb-8">
+      <div className="flex items-center gap-3 mb-5">
+        <button onClick={() => setSub(null)} className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center"><RotateCcw className="w-3.5 h-3.5 text-gray-500"/></button>
+        <div className="flex items-center gap-2"><span className="text-xl">♟</span><h3 className="text-gray-900 font-bold text-base">Chess</h3></div>
+      </div>
+      <div className="space-y-3">
+        <motion.button whileTap={{ scale:0.97 }} onClick={() => onPick("chess")}
+          className="w-full flex items-center gap-4 bg-amber-50 border border-amber-100 rounded-2xl p-4 text-left">
+          <span className="text-3xl">📱</span>
+          <div><p className="text-gray-900 font-bold text-sm">Local</p><p className="text-gray-400 text-xs mt-0.5">Same device · 2 players · take turns</p></div>
+          <ChevronRight className="ml-auto w-5 h-5 text-amber-400"/>
+        </motion.button>
+        <motion.button whileTap={{ scale:0.97 }} onClick={() => onPick("chessOnline")}
+          className="w-full flex items-center gap-4 bg-amber-50 border border-amber-100 rounded-2xl p-4 text-left">
+          <span className="text-3xl">🌐</span>
+          <div><p className="text-gray-900 font-bold text-sm">Online</p><p className="text-gray-400 text-xs mt-0.5">Different phones · real-time</p></div>
+          <ChevronRight className="ml-auto w-5 h-5 text-amber-400"/>
+        </motion.button>
+      </div>
+    </div>
+  );
+
+  if (sub === "memory") return (
+    <div className="px-4 pb-8">
+      <div className="flex items-center gap-3 mb-5">
+        <button onClick={() => setSub(null)} className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center"><RotateCcw className="w-3.5 h-3.5 text-gray-500"/></button>
+        <div className="flex items-center gap-2"><span className="text-xl">🃏</span><h3 className="text-gray-900 font-bold text-base">Memory Match</h3></div>
+      </div>
+      <div className="space-y-3">
+        <motion.button whileTap={{ scale:0.97 }} onClick={() => onPick("memory")}
+          className="w-full flex items-center gap-4 bg-violet-50 border border-violet-100 rounded-2xl p-4 text-left">
+          <span className="text-3xl">📱</span>
+          <div><p className="text-gray-900 font-bold text-sm">Local</p><p className="text-gray-400 text-xs mt-0.5">Same device · 5 levels · 2 players</p></div>
+          <ChevronRight className="ml-auto w-5 h-5 text-violet-400"/>
+        </motion.button>
+        <motion.button whileTap={{ scale:0.97 }} onClick={() => onPick("memoryOnline")}
+          className="w-full flex items-center gap-4 bg-violet-50 border border-violet-100 rounded-2xl p-4 text-left">
+          <span className="text-3xl">🌐</span>
+          <div><p className="text-gray-900 font-bold text-sm">Online</p><p className="text-gray-400 text-xs mt-0.5">Different phones · real-time</p></div>
+          <ChevronRight className="ml-auto w-5 h-5 text-violet-400"/>
+        </motion.button>
+      </div>
+    </div>
+  );
+
   return (
     <div className="px-4 pb-8">
       <p className="text-center text-xs text-gray-400 uppercase tracking-widest mb-5">Choose a Game</p>
       <div className="space-y-3">
-        <motion.button whileTap={{ scale:0.97 }} onClick={() => onPick("chess")}
+        <motion.button whileTap={{ scale:0.97 }} onClick={() => setSub("chess")}
           className="w-full flex items-center gap-4 bg-amber-50 border border-amber-100 rounded-2xl p-4 text-left">
           <span className="text-4xl">♟</span>
-          <div><p className="text-gray-900 font-bold text-sm">Chess · Local</p><p className="text-gray-400 text-xs mt-0.5">Same device · 2 players · classic</p></div>
-          <span className="ml-auto text-amber-500 text-xl">›</span>
+          <div><p className="text-gray-900 font-bold text-sm">Chess</p><p className="text-gray-400 text-xs mt-0.5">Classic board game · 2 players</p></div>
+          <ChevronRight className="ml-auto w-5 h-5 text-amber-400"/>
         </motion.button>
-        <motion.button whileTap={{ scale:0.97 }} onClick={() => onPick("chessOnline")}
-          className="w-full flex items-center gap-4 bg-amber-50 border border-amber-200 rounded-2xl p-4 text-left">
-          <span className="text-4xl">🌐</span>
-          <div><p className="text-gray-900 font-bold text-sm">Chess · Online</p><p className="text-gray-400 text-xs mt-0.5">Different phones · real-time · 2 players</p></div>
-          <span className="ml-auto text-amber-500 text-xl">›</span>
-        </motion.button>
-        <motion.button whileTap={{ scale:0.97 }} onClick={() => onPick("memory")}
+        <motion.button whileTap={{ scale:0.97 }} onClick={() => setSub("memory")}
           className="w-full flex items-center gap-4 bg-violet-50 border border-violet-100 rounded-2xl p-4 text-left">
           <span className="text-4xl">🃏</span>
-          <div><p className="text-gray-900 font-bold text-sm">Memory Match · Local</p><p className="text-gray-400 text-xs mt-0.5">Same device · 5 levels · 2 players</p></div>
-          <span className="ml-auto text-violet-400 text-xl">›</span>
-        </motion.button>
-        <motion.button whileTap={{ scale:0.97 }} onClick={() => onPick("memoryOnline")}
-          className="w-full flex items-center gap-4 bg-green-50 border border-green-100 rounded-2xl p-4 text-left">
-          <span className="text-4xl">🌐</span>
-          <div><p className="text-gray-900 font-bold text-sm">Memory Match · Online</p><p className="text-gray-400 text-xs mt-0.5">Different phones · real-time · 2 players</p></div>
-          <span className="ml-auto text-green-400 text-xl">›</span>
+          <div><p className="text-gray-900 font-bold text-sm">Memory Match</p><p className="text-gray-400 text-xs mt-0.5">Flip & match cards · 5 levels · 2 players</p></div>
+          <ChevronRight className="ml-auto w-5 h-5 text-violet-400"/>
         </motion.button>
       </div>
     </div>
