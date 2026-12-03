@@ -25,7 +25,7 @@ const photos = ["/images/p2.jpg", "/images/p3.jpg", "/images/p4.jpg", "/images/p
 export default async function HomePage() {
   const branches = await getBranches();
   return (
-    <main className="min-h-screen bg-white">
+    <main className="bg-white overscroll-none">
       <DashboardHero />
 
       {/* Photo Gallery Strip */}
